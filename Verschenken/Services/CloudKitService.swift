@@ -104,6 +104,20 @@ actor CloudKitService {
         return parsed
     }
 
+    /// Fetches specific listings by UUID (used so active chats remain visible even outside current km radius).
+    func fetchListings(byIDs ids: [UUID]) async throws -> [Listing] {
+        guard !ids.isEmpty else { return [] }
+        let recordIDs = ids.map { CKRecord.ID(recordName: $0.uuidString) }
+        let results = try await publicDB.records(for: recordIDs)
+        var parsed: [Listing] = []
+        for (_, result) in results {
+            if case .success(let record) = result, let listing = mapListing(from: record) {
+                parsed.append(listing)
+            }
+        }
+        return parsed
+    }
+
     /// Fetches all listings posted by the current anonymous user (for "Meine Funde").
     func fetchListings(byOwnerID ownerID: String) async throws -> [Listing] {
         let predicate = NSPredicate(format: "ownerID == %@", ownerID)
@@ -190,9 +204,13 @@ actor CloudKitService {
         let recordID = CKRecord.ID(recordName: listingID.uuidString)
         _ = try? await publicDB.deleteRecord(withID: recordID)
 
-        // Clean up cached photo on device
-        let cachedPhoto = photoCacheDir.appendingPathComponent("\(listingID.uuidString).jpg")
-        try? FileManager.default.removeItem(at: cachedPhoto)
+        // Clean up all cached photo versions (`<uuid>_<updateCount>.jpg`) on device
+        if let files = try? FileManager.default.contentsOfDirectory(at: photoCacheDir, includingPropertiesForKeys: nil) {
+            let prefix = "\(listingID.uuidString)"
+            for file in files where file.lastPathComponent.hasPrefix(prefix) {
+                try? FileManager.default.removeItem(at: file)
+            }
+        }
 
         // Cascade-delete associated threads & messages
         let threadPredicate = NSPredicate(format: "listingRecordName == %@", listingID.uuidString)

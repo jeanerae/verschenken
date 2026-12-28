@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "Verschenken, ücretsiz eşyaların fotoğrafını çekip paylaşabilmen için kamerayı kullanır.";
+"NSPhotoLibraryUsageDescription" = "Verschenken, galerinden ücretsiz eşya fotoğrafı seçebilmen için fotoğraflarına erişir.";
+"NSLocationWhenInUseUsageDescription" = "Verschenken, seçtiğin km yarıçapındaki ücretsiz eşyaları göstermek ve pusulalı Bulucu ile yönlendirmek için konumunu kullanır.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "İsteğe bağlı: Sokaktaki bir eşyanın konumundan uzaklaştığında 'Alındı' olarak işaretlemeni hatırlatmak için kullanılır.";

@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "Verschenken benötigt die Kamera, um Fotos von kostenlosen Fundstücken zu teilen.";
+"NSPhotoLibraryUsageDescription" = "Verschenken benötigt Zugriff auf deine Fotos, damit du Bilder von Fundstücken teilen kannst.";
+"NSLocationWhenInUseUsageDescription" = "Verschenken nutzt deinen Standort, um kostenlose Fundstücke in deinem Umkreis zu zeigen und dich per Radar-Finder hinzuführen.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Optional: Um dich zu erinnern, ein Straßen-Fundstück als abgeholt zu markieren, sobald du den Ort verlässt.";

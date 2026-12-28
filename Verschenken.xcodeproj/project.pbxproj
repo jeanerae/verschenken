@@ -27,6 +27,7 @@
 		A0E1F61428AD36DA967036E5 /* CameraPostFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6206414403A2AD78D0CFEC4C /* CameraPostFlowView.swift */; };
 		ADE04D7E99B7CC45549B7D65 /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3CC86F89CBC912B0347D3A0 /* RootTabView.swift */; };
 		A6070B9CF28E71610AA267AE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A790BB479B2477E3A634A1EB /* Assets.xcassets */; };
+		2D2A88D1B17D7F1A3F7CF5CD /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 4B47121C09B905AE839D86FA /* InfoPlist.strings */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -52,6 +53,9 @@
 		A790BB479B2477E3A634A1EB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		B15A13ACECE86FF5B996CE6C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		9CF97856FF53F60CCD7BAC5B /* Verschenken.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Verschenken.entitlements; sourceTree = "<group>"; };
+		ADA13ABAFE2984FA112E3799 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D851F7D741A9FDB67EB828CB /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		C4D75749FFFA68EDADB909B0 /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		81918909E83595C8F4212CCC /* Verschenken.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Verschenken.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -94,6 +98,7 @@
 				A790BB479B2477E3A634A1EB /* Assets.xcassets */,
 				B15A13ACECE86FF5B996CE6C /* Info.plist */,
 				9CF97856FF53F60CCD7BAC5B /* Verschenken.entitlements */,
+				4B47121C09B905AE839D86FA /* InfoPlist.strings */,
 			);
 			path = "Verschenken";
 			sourceTree = "<group>";
@@ -260,6 +265,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A6070B9CF28E71610AA267AE /* Assets.xcassets in Resources */,
+				2D2A88D1B17D7F1A3F7CF5CD /* InfoPlist.strings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -293,6 +299,19 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		4B47121C09B905AE839D86FA /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				ADA13ABAFE2984FA112E3799 /* de */,
+				D851F7D741A9FDB67EB828CB /* en */,
+				C4D75749FFFA68EDADB909B0 /* tr */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
 		FA9139DD8B03E3F922556BF8 /* Debug */ = {
@@ -344,7 +363,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Verschenken/Verschenken.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = 4W6LSPQ6X3;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Verschenken/Info.plist;
@@ -370,7 +389,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Verschenken/Verschenken.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = 4W6LSPQ6X3;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Verschenken/Info.plist;

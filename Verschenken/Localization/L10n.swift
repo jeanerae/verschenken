@@ -231,6 +231,22 @@ final class L10n: ObservableObject {
         t("Alle Blockierungen aufheben", tr: "Tüm Engelleri Kaldır", en: "Unblock All")
     }
     var syncingLabel: String { t("Wird aktualisiert…", tr: "Güncelleniyor…", en: "Updating…") }
+    var manageOwnListing: String { t("Verwalten", tr: "Yönet", en: "Manage") }
+    var openSettingsAction: String { t("Einstellungen öffnen", tr: "Ayarları Aç", en: "Open Settings") }
+    var okAction: String { "OK" }
+    var noticeTitle: String { t("Hinweis", tr: "Bilgi", en: "Notice") }
+    var locationUnavailableHint: String {
+        t("Standort nicht verfügbar. Du kannst die Adresse einfach manuell eingeben oder den Standort in den Einstellungen erlauben.",
+          tr: "Konum alınamadı. Adresi elle girebilir veya iPhone Ayarları'ndan konum izni verebilirsin.",
+          en: "Location unavailable. You can enter the address manually or enable Location access in Settings.")
+    }
+    var communityRulesTitle: String { t("Community-Regeln", tr: "Topluluk Kuralları", en: "Community Guidelines") }
+    var communityRulesSummary: String {
+        t("Nur kostenlose, legale Gegenstände teilen. Unangemessene Inhalte oder Belästigung sind verboten – gemeldete Einträge werden sofort ausgeblendet und innerhalb von 24 Stunden geprüft.",
+          tr: "Yalnızca ücretsiz ve yasal eşyalar paylaşılır. Uygunsuz içerik veya rahatsız edici mesajlar yasaktır — şikayet edilen içerikler anında gizlenir ve 24 saat içinde incelenir.",
+          en: "Share only free, legal items. Objectionable content or abuse is prohibited — reported items are hidden immediately and reviewed within 24 hours.")
+    }
+    var supportLinkLabel: String { t("Support & Kontakt", tr: "Destek & İletişim", en: "Support & Contact") }
 
     // MARK: - Notifications
     var notifExitTitle: String { t("Hast du es mitgenommen? 📦", tr: "Eşyayı aldın mı? 📦", en: "Did you pick it up? 📦") }

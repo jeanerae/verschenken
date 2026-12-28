@@ -28,6 +28,7 @@ struct CameraPostFlowView: View {
     @State private var showCameraSheet = false
     @State private var selectedPhotoItem: PhotosPickerItem?
     @State private var isPublishing = false
+    @State private var modalErrorMessage: String?
 
     private var isUpdateMode: Bool { updatingListingID != nil }
 
@@ -74,6 +75,19 @@ struct CameraPostFlowView: View {
                 Task {
                     await handleLibrarySelection(newItem)
                 }
+            }
+            .alert(l10n.noticeTitle, isPresented: Binding(
+                get: { modalErrorMessage != nil },
+                set: { if !$0 { modalErrorMessage = nil } }
+            )) {
+                if let settingsURL = URL(string: UIApplication.openSettingsURLString) {
+                    Button(l10n.openSettingsAction) {
+                        UIApplication.shared.open(settingsURL)
+                    }
+                }
+                Button(l10n.okAction, role: .cancel) {}
+            } message: {
+                Text(modalErrorMessage ?? "")
             }
         }
     }
@@ -171,9 +185,13 @@ struct CameraPostFlowView: View {
                     if let targetID = updatingListingID {
                         Task {
                             isPublishing = true
-                            let ok = await store.updateListingMedia(listingID: targetID, newMedia: media)
+                            let errorText = await store.updateListingMedia(listingID: targetID, newMedia: media)
                             isPublishing = false
-                            if ok { dismiss() }
+                            if let errorText {
+                                modalErrorMessage = errorText
+                            } else {
+                                dismiss()
+                            }
                         }
                     } else {
                         proceedToLocationStep()
@@ -248,7 +266,7 @@ struct CameraPostFlowView: View {
 
                 // Auto Locate Button
                 Button {
-                    Task { await autoFillLocation() }
+                    Task { await autoFillLocation(showErrorIfUnavailable: true) }
                 } label: {
                     HStack(spacing: 8) {
                         if locationManager.isLocatingAddress {
@@ -368,12 +386,17 @@ struct CameraPostFlowView: View {
     private func proceedToLocationStep() {
         withAnimation { step = 2 }
         if street.isEmpty {
-            Task { await autoFillLocation() }
+            Task { await autoFillLocation(showErrorIfUnavailable: false) }
         }
     }
 
-    private func autoFillLocation() async {
-        let addr = await locationManager.reverseGeocodeCurrentLocation()
+    private func autoFillLocation(showErrorIfUnavailable: Bool) async {
+        guard let addr = await locationManager.reverseGeocodeCurrentLocation() else {
+            if showErrorIfUnavailable {
+                modalErrorMessage = l10n.locationUnavailableHint
+            }
+            return
+        }
         street = addr.street
         houseNumber = addr.houseNumber
         postalCode = addr.postalCode
@@ -396,8 +419,9 @@ struct CameraPostFlowView: View {
             longitude: longitude
         )
         let resolved = await locationManager.forwardGeocode(draft)
-        let ok = await store.createListing(mode: mode, media: media, address: resolved)
-        if ok {
+        if let errorText = await store.createListing(mode: mode, media: media, address: resolved) {
+            modalErrorMessage = errorText
+        } else {
             dismiss()
         }
     }

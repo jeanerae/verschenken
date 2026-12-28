@@ -32,6 +32,7 @@ final class VerschenkenStore: ObservableObject {
     @Published var isLoadingFeed: Bool = false
     @Published var isSyncingCloud: Bool = false
     @Published var errorBannerMessage: String?
+    @Published var infoToastMessage: String?
 
     let currentUserID: String
     private let cloud = CloudKitService.shared
@@ -120,6 +121,15 @@ final class VerschenkenStore: ObservableObject {
             let (myPosts, remoteThreads) = try await (myPostsTask, threadsTask)
             mergeRemoteListings(myPosts, replaceNearby: false)
 
+            // Fetch any listings referenced by active chats that aren't currently in `listings`
+            // (so chats never disappear when the user moves outside the listing's km radius!)
+            let knownIDs = Set(listings.map(\.id))
+            let missingListingIDs = Array(Set(remoteThreads.map(\.listingID)).subtracting(knownIDs))
+            if !missingListingIDs.isEmpty,
+               let chatListings = try? await cloud.fetchListings(byIDs: missingListingIDs) {
+                mergeRemoteListings(chatListings, replaceNearby: false)
+            }
+
             // Preserve locally loaded full message arrays while updating metadata
             var mergedThreads: [ChatThread] = []
             for remote in remoteThreads {
@@ -156,8 +166,9 @@ final class VerschenkenStore: ObservableObject {
         if !replaceNearby {
             for item in listings { byID[item.id] = item }
         } else {
-            // Preserve user's own posts even if outside current radius
-            for item in listings where item.ownerAnonymousID == currentUserID {
+            // Preserve user's own posts AND listings linked to active chats even if outside current radius
+            let threadListingIDs = Set(threads.map(\.listingID))
+            for item in listings where item.ownerAnonymousID == currentUserID || threadListingIDs.contains(item.id) {
                 byID[item.id] = item
             }
         }
@@ -169,12 +180,12 @@ final class VerschenkenStore: ObservableObject {
 
     // MARK: - Listing Mutations (Optimistic UI + CloudKit Persistence)
 
-    @discardableResult
+    /// Returns `nil` on success, or a localized error message if CloudKit write fails (shown inside modal sheet!).
     func createListing(
         mode: ListingMode,
         media: ListingMedia,
         address: AddressInfo
-    ) async -> Bool {
+    ) async -> String? {
         let now = Date()
         let draft = Listing(
             id: UUID(),
@@ -195,16 +206,19 @@ final class VerschenkenStore: ObservableObject {
         do {
             let saved = try await cloud.createListing(draft)
             listings.insert(saved, at: 0)
-            return true
+            return nil
         } catch {
             showError(error.localizedDescription)
-            return false
+            return error.localizedDescription
         }
     }
 
     /// Street Mode: "Kalanları Çek" — replaces the listing's photo on CloudKit and refreshes timestamp.
-    func updateListingMedia(listingID: UUID, newMedia: ListingMedia) async -> Bool {
-        guard let idx = listings.firstIndex(where: { $0.id == listingID }) else { return false }
+    /// Returns `nil` on success, or a localized error message on failure.
+    func updateListingMedia(listingID: UUID, newMedia: ListingMedia) async -> String? {
+        guard let idx = listings.firstIndex(where: { $0.id == listingID }) else {
+            return L10n.shared.itemAlreadyGoneMessage
+        }
 
         isSyncingCloud = true
         defer { isSyncingCloud = false }
@@ -213,16 +227,16 @@ final class VerschenkenStore: ObservableObject {
             do {
                 let updated = try await cloud.updateListingPhoto(listingID: listingID, newPhotoURL: fileURL)
                 listings[idx] = updated
-                return true
+                return nil
             } catch {
                 showError(error.localizedDescription)
-                return false
+                return error.localizedDescription
             }
         } else {
             listings[idx].media = newMedia
             listings[idx].lastUpdatedAt = Date()
             listings[idx].updateCount += 1
-            return true
+            return nil
         }
     }
 
@@ -305,10 +319,7 @@ final class VerschenkenStore: ObservableObject {
             updatedAt: Date()
         )
         threads.insert(thread, at: 0)
-
-        Task {
-            try? await cloud.saveThread(thread)
-        }
+        // Persisted to CloudKit lazily when the first real message is sent (prevents empty ghost threads)
         return thread
     }
 
@@ -375,6 +386,16 @@ final class VerschenkenStore: ObservableObject {
     private func savePersistedModeration() {
         UserDefaults.standard.set(Array(blockedUserIDs), forKey: blockedUsersDefaultsKey)
         UserDefaults.standard.set(reportedListingIDs.map(\.uuidString), forKey: reportedListingsDefaultsKey)
+    }
+
+    func showInfoToast(_ message: String) {
+        infoToastMessage = message
+        Task {
+            try? await Task.sleep(nanoseconds: 2_800_000_000)
+            if infoToastMessage == message {
+                infoToastMessage = nil
+            }
+        }
     }
 
     private func showError(_ message: String) {

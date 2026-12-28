@@ -11,7 +11,6 @@ struct ChatDetailView: View {
     let threadID: UUID
 
     @State private var draftMessage = ""
-    @State private var showReportToast = false
 
     private var thread: ChatThread? {
         store.threads.first(where: { $0.id == threadID })
@@ -100,10 +99,8 @@ struct ChatDetailView: View {
                         Menu {
                             Button(role: .destructive) {
                                 store.reportListing(item.id)
-                                withAnimation { showReportToast = true }
-                                DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
-                                    withAnimation { showReportToast = false }
-                                }
+                                store.showInfoToast(l10n.reportedConfirmation)
+                                dismiss()
                             } label: {
                                 Label(l10n.reportAction, systemImage: "flag.fill")
                             }
@@ -123,19 +120,6 @@ struct ChatDetailView: View {
             } else {
                 ProgressView()
                     .onAppear { dismiss() }
-            }
-
-            if showReportToast {
-                VStack {
-                    Spacer()
-                    Text(l10n.reportedConfirmation)
-                        .font(.system(.caption, design: .rounded, weight: .bold))
-                        .foregroundStyle(AppTheme.onAccent)
-                        .padding(.horizontal, 16)
-                        .padding(.vertical, 10)
-                        .background(Capsule().fill(AppTheme.burgundyDeep))
-                        .padding(.bottom, 74)
-                }
             }
         }
     }

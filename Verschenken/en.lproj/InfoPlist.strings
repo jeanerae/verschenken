@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "Verschenken uses the camera to take photos of free giveaway items you want to share.";
+"NSPhotoLibraryUsageDescription" = "Verschenken accesses your photo library so you can select photos of free items to share.";
+"NSLocationWhenInUseUsageDescription" = "Verschenken uses your location to show free items within your chosen radius and guide you with the compass Radar Finder.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Optional: Used to remind you to mark a street item as picked up after you leave its location.";

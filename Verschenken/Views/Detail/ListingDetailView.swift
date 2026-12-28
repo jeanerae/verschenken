@@ -11,7 +11,6 @@ struct ListingDetailView: View {
     @State private var showFinder = false
     @State private var showUpdateRemainingCamera = false
     @State private var activeChatThread: ChatThread?
-    @State private var showReportToast = false
 
     private var listing: Listing? {
         store.listing(for: listingID)
@@ -68,20 +67,6 @@ struct ListingDetailView: View {
                         dismiss()
                     }
                 }
-            }
-
-            if showReportToast {
-                VStack {
-                    Spacer()
-                    Text(l10n.reportedConfirmation)
-                        .font(.system(.subheadline, design: .rounded, weight: .bold))
-                        .foregroundStyle(AppTheme.onAccent)
-                        .padding(.horizontal, 18)
-                        .padding(.vertical, 12)
-                        .background(Capsule().fill(AppTheme.burgundyDeep))
-                        .padding(.bottom, 24)
-                }
-                .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
     }
@@ -304,10 +289,8 @@ struct ListingDetailView: View {
         Menu {
             Button(role: .destructive) {
                 store.reportListing(item.id)
-                withAnimation { showReportToast = true }
-                DispatchQueue.main.asyncAfter(deadline: .now() + 2.2) {
-                    withAnimation { showReportToast = false }
-                }
+                store.showInfoToast(l10n.reportedConfirmation)
+                dismiss()
             } label: {
                 Label(l10n.reportAction, systemImage: "flag.fill")
             }

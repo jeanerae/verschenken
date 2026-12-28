@@ -61,9 +61,24 @@ struct RootTabView: View {
                 }
                 .transition(.move(edge: .top).combined(with: .opacity))
             }
+            if let toastMsg = store.infoToastMessage {
+                VStack {
+                    Spacer()
+                    Text(toastMsg)
+                        .font(.system(.caption, design: .rounded, weight: .bold))
+                        .foregroundStyle(AppTheme.onOchre)
+                        .padding(.horizontal, 18)
+                        .padding(.vertical, 11)
+                        .background(Capsule().fill(AppTheme.ochreBright))
+                        .shadow(color: .black.opacity(0.3), radius: 8, y: 3)
+                        .padding(.bottom, isTabBarHidden ? 24 : 96)
+                }
+                .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
         }
         .animation(.easeInOut(duration: 0.2), value: isTabBarHidden)
         .animation(.easeInOut(duration: 0.25), value: store.errorBannerMessage)
+        .animation(.easeInOut(duration: 0.25), value: store.infoToastMessage)
         .sheet(isPresented: $showPostSheet) {
             CameraPostFlowView()
         }

@@ -232,6 +232,7 @@ struct DiscoverView: View {
                         ForEach(visibleListings) { item in
                             DiscoverListingCard(
                                 listing: item,
+                                isOwnListing: item.ownerAnonymousID == store.currentUserID,
                                 distanceMeters: locationManager.distanceMeters(to: item),
                                 onTapCard: { selectedListing = item },
                                 onTapFinder: { finderListing = item },
@@ -261,6 +262,7 @@ private struct DiscoverListingCard: View {
     @EnvironmentObject private var l10n: L10n
 
     let listing: Listing
+    let isOwnListing: Bool
     let distanceMeters: Double
     let onTapCard: () -> Void
     let onTapFinder: () -> Void
@@ -397,6 +399,19 @@ private struct DiscoverListingCard: View {
                         .padding(.horizontal, 14)
                         .padding(.vertical, 10)
                         .background(Capsule().fill(AppTheme.burgundy))
+                    }
+                } else if isOwnListing {
+                    Button(action: onTapCard) {
+                        HStack(spacing: 5) {
+                            Image(systemName: "slider.horizontal.3")
+                                .font(.system(size: 14, weight: .bold))
+                            Text(l10n.manageOwnListing)
+                                .font(.system(.subheadline, design: .rounded, weight: .bold))
+                        }
+                        .foregroundStyle(AppTheme.onOchre)
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 10)
+                        .background(Capsule().fill(AppTheme.ochre))
                     }
                 } else {
                     Button(action: onTapChat) {

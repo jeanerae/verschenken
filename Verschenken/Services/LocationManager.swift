@@ -123,7 +123,12 @@ final class LocationManager: NSObject, ObservableObject {
 
     // MARK: - Reverse Geocoding ("Konumumu Bul")
 
-    func reverseGeocodeCurrentLocation() async -> AddressInfo {
+    func reverseGeocodeCurrentLocation() async -> AddressInfo? {
+        guard authorizationStatus == .authorizedWhenInUse || authorizationStatus == .authorizedAlways else {
+            requestPermissionAndStart()
+            return nil
+        }
+
         isLocatingAddress = true
         defer { isLocatingAddress = false }
 
@@ -132,26 +137,18 @@ final class LocationManager: NSObject, ObservableObject {
             let placemarks = try await geocoder.reverseGeocodeLocation(userLocation)
             if let place = placemarks.first {
                 return AddressInfo(
-                    street: place.thoroughfare ?? "Kastanienallee",
-                    houseNumber: place.subThoroughfare ?? "42",
-                    postalCode: place.postalCode ?? "10435",
-                    city: place.locality ?? "Berlin",
+                    street: place.thoroughfare ?? "",
+                    houseNumber: place.subThoroughfare ?? "",
+                    postalCode: place.postalCode ?? "",
+                    city: place.locality ?? "",
                     latitude: coord.latitude,
                     longitude: coord.longitude
                 )
             }
         } catch {
-            // Graceful fallback when offline or in Simulator without network geocode
+            // Leave fields editable if offline or geocode temporarily unavailable
         }
-
-        return AddressInfo(
-            street: "Kastanienallee",
-            houseNumber: "42",
-            postalCode: "10435",
-            city: "Berlin",
-            latitude: coord.latitude,
-            longitude: coord.longitude
-        )
+        return nil
     }
 
     /// Forward geocodes manually edited street / house number / PLZ / city into coordinates

@@ -273,10 +273,46 @@ private struct PrivacyInfoSheet: View {
                             .fill(AppTheme.cardSurface)
                     )
 
+                    VStack(alignment: .leading, spacing: 10) {
+                        Label(l10n.communityRulesTitle, systemImage: "checkmark.shield.fill")
+                            .font(.system(.headline, design: .rounded, weight: .bold))
+                            .foregroundStyle(AppTheme.brandText)
+
+                        Text(l10n.communityRulesSummary)
+                            .font(.system(.caption, design: .rounded))
+                            .foregroundStyle(AppTheme.inkSecondary)
+                    }
+                    .padding(16)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(
+                        RoundedRectangle(cornerRadius: 18, style: .continuous)
+                            .fill(AppTheme.cardSurface)
+                            .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(AppTheme.borderStroke, lineWidth: 1))
+                    )
+
                     if let policyURL = URL(string: "https://jeanerae.github.io/verschenken/privacy-policy.html") {
                         Link(destination: policyURL) {
                             HStack {
                                 Label(l10n.privacyPolicyLink, systemImage: "doc.text.fill")
+                                    .font(.system(.subheadline, design: .rounded, weight: .bold))
+                                Spacer()
+                                Image(systemName: "arrow.up.right")
+                                    .font(.system(size: 13, weight: .bold))
+                            }
+                            .foregroundStyle(AppTheme.brandText)
+                            .padding(16)
+                            .background(
+                                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                                    .fill(AppTheme.cardSurface)
+                                    .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(AppTheme.borderStroke, lineWidth: 1))
+                            )
+                        }
+                    }
+
+                    if let supportURL = URL(string: "https://jeanerae.github.io/verschenken/support.html") {
+                        Link(destination: supportURL) {
+                            HStack {
+                                Label(l10n.supportLinkLabel, systemImage: "envelope.fill")
                                     .font(.system(.subheadline, design: .rounded, weight: .bold))
                                 Spacer()
                                 Image(systemName: "arrow.up.right")
