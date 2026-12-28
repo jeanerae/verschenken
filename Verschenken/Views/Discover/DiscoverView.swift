@@ -59,20 +59,20 @@ struct DiscoverView: View {
     // MARK: - Top Brand Header
     private var headerBar: some View {
         HStack(spacing: 10) {
-            // Mini dartboard + box emblem echoing the app icon
+            // Mini black + 2 burgundy rings + ochre box emblem echoing the App Icon
             ZStack {
                 Circle()
-                    .fill(AppTheme.ochre)
-                    .frame(width: 36, height: 36)
+                    .fill(Color.black)
+                    .frame(width: 38, height: 38)
                 Circle()
-                    .stroke(AppTheme.burgundy, lineWidth: 2.5)
-                    .frame(width: 34, height: 34)
+                    .stroke(AppTheme.burgundy, lineWidth: 2.2)
+                    .frame(width: 35, height: 35)
                 Circle()
-                    .stroke(AppTheme.burgundyDeep.opacity(0.65), lineWidth: 1.8)
-                    .frame(width: 24, height: 24)
+                    .stroke(AppTheme.burgundyLight.opacity(0.9), lineWidth: 1.8)
+                    .frame(width: 26, height: 26)
                 Image(systemName: "shippingbox.fill")
-                    .font(.system(size: 12, weight: .bold))
-                    .foregroundStyle(AppTheme.onOchre)
+                    .font(.system(size: 11, weight: .bold))
+                    .foregroundStyle(AppTheme.ochreBright)
             }
 
             VStack(alignment: .leading, spacing: 0) {
